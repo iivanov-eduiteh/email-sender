@@ -7,6 +7,10 @@ from string import Template
 from cmd_parser import CommandLineParser
 from sender import Sender
 
+"""
+Made by Miya Ivanova
+"""
+
 cmd_parser = CommandLineParser("email-sender")
 if not cmd_parser.IsValid:
     sys.exit()
@@ -27,14 +31,9 @@ for entry in data:
     name = fields[matches[0]]
     amount = fields[matches[1]]
     text = Template(template).substitute(fields)
-   
 
     sender.send_email(
      sender.service,
      to=email,
      subject="Unpaid lunch - test",
      body=text)
-      
-
-
-
